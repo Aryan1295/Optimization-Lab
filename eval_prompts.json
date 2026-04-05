@@ -1,0 +1,64 @@
+{
+  "prompts": [
+    {
+      "id": 1,
+      "category": "summarization",
+      "prompt": "Summarize the following passage in 2-3 sentences: Artificial intelligence has transformed numerous industries, from healthcare diagnostics to autonomous vehicles. Machine learning models can now process vast amounts of data to identify patterns that would be impossible for humans to detect. However, concerns about bias, transparency, and accountability continue to shape the regulatory landscape.",
+      "reference": "AI has revolutionized industries like healthcare and autonomous driving by detecting patterns in large datasets. Despite these advances, issues around bias, transparency, and accountability remain key regulatory concerns."
+    },
+    {
+      "id": 2,
+      "category": "summarization",
+      "prompt": "Summarize in one sentence: The global semiconductor shortage that began in 2020 disrupted supply chains across automotive, consumer electronics, and computing industries, leading governments worldwide to invest billions in domestic chip manufacturing capacity.",
+      "reference": "A global chip shortage starting in 2020 disrupted multiple industries and prompted massive government investments in domestic semiconductor production."
+    },
+    {
+      "id": 3,
+      "category": "question_answering",
+      "prompt": "What is quantization in the context of machine learning?",
+      "reference": "Quantization is a technique that reduces the precision of model weights and activations from higher bit representations (e.g., 32-bit floating point) to lower bit formats (e.g., 8-bit or 4-bit integers), decreasing memory usage and speeding up inference with minimal accuracy loss."
+    },
+    {
+      "id": 4,
+      "category": "question_answering",
+      "prompt": "Explain the difference between INT8 and INT4 quantization.",
+      "reference": "INT8 quantization uses 8-bit integers to represent model weights, offering a good balance between compression and accuracy. INT4 uses 4-bit integers for even greater compression but with higher risk of quality degradation."
+    },
+    {
+      "id": 5,
+      "category": "question_answering",
+      "prompt": "What is the KV-cache in transformer models and why does it matter for inference?",
+      "reference": "The KV-cache stores previously computed key and value tensors during autoregressive generation, avoiding redundant computation. It grows with sequence length and can become a significant memory bottleneck during long-context inference."
+    },
+    {
+      "id": 6,
+      "category": "reasoning",
+      "prompt": "A server has 24 GB of GPU memory. A model in FP16 requires 14 GB. Estimate whether an INT8 version would fit, and explain your reasoning.",
+      "reference": "An INT8 version would roughly halve the memory to about 7 GB, which would fit comfortably in 24 GB of GPU memory with room for KV-cache and other overhead."
+    },
+    {
+      "id": 7,
+      "category": "reasoning",
+      "prompt": "If a model generates 30 tokens per second at FP16 and 55 tokens per second at INT4, what is the percentage speedup?",
+      "reference": "The speedup is approximately 83.3%, calculated as (55-30)/30 * 100."
+    },
+    {
+      "id": 8,
+      "category": "summarization",
+      "prompt": "Summarize: Transfer learning allows pre-trained models to be adapted to new tasks with relatively small datasets, significantly reducing the time and computational resources required for training. This approach has become the standard in NLP since the introduction of models like BERT and GPT.",
+      "reference": "Transfer learning enables adapting pre-trained models to new tasks using less data and compute, becoming the NLP standard since BERT and GPT."
+    },
+    {
+      "id": 9,
+      "category": "reasoning",
+      "prompt": "A developer needs to deploy a chatbot on a machine with 8 GB RAM and no GPU. Should they use a 7B parameter model in FP16 or a 3B parameter model in INT4? Justify your answer.",
+      "reference": "The 3B INT4 model is the better choice. A 7B FP16 model requires ~14 GB, far exceeding 8 GB RAM. A 3B INT4 model would need roughly 1.5-2 GB, fitting comfortably with room for the application."
+    },
+    {
+      "id": 10,
+      "category": "question_answering",
+      "prompt": "What are the main tradeoffs when applying quantization to large language models?",
+      "reference": "The main tradeoffs are reduced memory usage and faster inference at the cost of potential accuracy degradation, especially at very low bit widths like INT4. The impact varies by task and model architecture."
+    }
+  ]
+}
